@@ -1,4 +1,5 @@
 package Amon2::Plugin::Web::CpanelJSON;
+use v5.24;
 use strict;
 use warnings;
 
@@ -7,7 +8,7 @@ use Cpanel::JSON::XS ();
 use Scalar::Util qw(blessed);
 use HTTP::SecureHeaders;
 
-our $VERSION = "0.01";
+our $VERSION = "v0.10.0";
 
 my %DEFAULT_CONFIG = (
     name => 'render_json',

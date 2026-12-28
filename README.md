@@ -49,8 +49,11 @@ The differences from Amon2::Plugin::Web::JSON are as follows.
     Parameters of [Cpanel::JSON::XS](https://metacpan.org/pod/Cpanel%3A%3AJSON%3A%3AXS). Default is as follows:
 
     ```perl
-    ascii => !!1,
+    ascii        => !!1,
+    allow_nonref => !!0,
     ```
+
+    So `$c->render_json(undef)` is an error. With `allow_nonref => 1` it renders `null`.
 
     Any parameters can be set:
 

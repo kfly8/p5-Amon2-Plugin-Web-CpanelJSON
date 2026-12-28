@@ -1,71 +1,14 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # by release.yml
+permissions:
+  contents: read
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        perl:
-          [
-            "5.36",
-            "5.34",
-            "5.32",
-            "5.30",
-            "5.28",
-            "5.26",
-            "5.24",
-            "5.22",
-            "5.20",
-            "5.18",
-            "5.16",
-            "5.14",
-            "5.12",
-            "5.10"
-          ]
-        include:
-          - perl: 5.36
-            coverage: true
-    name: Perl ${{ matrix.perl }}
-    steps:
-      - uses: actions/checkout@v2
-      - name: Setup perl
-        uses: shogo82148/actions-setup-perl@v1
-        with:
-          perl-version: ${{ matrix.perl }}
-      - name: Install dependencies
-        run: |
-          cpanm -nq --installdeps --with-develop --with-recommends .
-
-      - name: Install optional deps
-        run: |
-          cpanm -nq JSON::UnblessObject
-          cpanm -nq Amon2::Lite
-
-      - name: Build
-        run: |
-          perl Build.PL
-          ./Build
-      - name: Run test
-        run: ./Build test
-
-      - name: Run coverage
-        if: ${{ matrix.coverage }}
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: |
-          cpanm -nq Devel::Cover Devel::Cover::Report::Codecov
-          cover -test -report codecov
-
-  misspell:
-    runs-on: ubuntu-latest
-    name: misspell
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v2
-
-    - name: Run misspell
-      uses: reviewdog/action-misspell@v1
-      with:
-        github_token: ${{ secrets.github_token }}
-        reporter: github-pr-review
-        locale: "US"
+  test:
+    uses: kfly8/cpan-workflows/.github/workflows/test.yml@3b24371bc4be629cc57968ecd1f0626b116e582f # v1.2.0
+    with:
+      modules: "JSON::UnblessObject Amon2::Lite"
+      coverage: true

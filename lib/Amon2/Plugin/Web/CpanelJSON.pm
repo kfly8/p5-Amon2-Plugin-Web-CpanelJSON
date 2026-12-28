@@ -8,7 +8,7 @@ use Cpanel::JSON::XS ();
 use Scalar::Util qw(blessed);
 use HTTP::SecureHeaders;
 
-our $VERSION = "v0.10.0";
+our $VERSION = "v0.11.0";
 
 my %DEFAULT_CONFIG = (
     name => 'render_json',

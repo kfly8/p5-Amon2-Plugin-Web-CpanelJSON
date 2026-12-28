@@ -67,8 +67,11 @@
          "web" : "https://github.com/kfly8/p5-Amon2-Plugin-Web-CpanelJSON"
       }
    },
-   "version" : "v0.10.0",
+   "version" : "v0.11.0",
    "x_authority" : "cpan:KFLY",
+   "x_contributors" : [
+      "kobaken <kentafly88@gmail.com>"
+   ],
    "x_serialization_backend" : "JSON::PP version 4.16",
    "x_static_install" : 1
 }

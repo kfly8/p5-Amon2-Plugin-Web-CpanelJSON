@@ -2,7 +2,7 @@ Revision history for Perl extension Amon2-Plugin-Web-CpanelJSON
 
 {{$NEXT}}
 
-    - Data that is neither a hash nor an array is an error with any version of Cpanel::JSON::XS, unless allow_nonref is set.
+    - Set allow_nonref to false by default, as Cpanel::JSON::XS did before 4.42: missing data is an error, and not "null".
     - Require Perl 5.24, use versions like v1.2.3, and release via GitHub Actions.
 
 0.01 2022-06-03T13:25:32Z
